@@ -1,9 +1,11 @@
-import Dependencies._
+import Dependencies.*
 
 name := "forex"
 version := "1.0.1"
 
-scalaVersion := "2.13.12"
+Compile / run / fork := true
+
+scalaVersion := "2.13.18"
 scalacOptions ++= Seq(
   "-deprecation", // Emit warning and location for usages of deprecated APIs.
   "-encoding",
@@ -51,19 +53,20 @@ resolvers +=
 
 libraryDependencies ++= Seq(
   compilerPlugin(Libraries.kindProjector),
-  Libraries.cats,
-  Libraries.catsEffect,
+  Libraries.Cats.core,
+  Libraries.Cats.effect,
   Libraries.fs2,
-  Libraries.http4sDsl,
-  Libraries.http4sServer,
-  Libraries.http4sCirce,
-  Libraries.circeCore,
-  Libraries.circeGeneric,
-  Libraries.circeGenericExt,
-  Libraries.circeParser,
-  Libraries.pureConfig,
+  Libraries.Http4s.dsl,
+  Libraries.Http4s.client,
+  Libraries.Http4s.server,
+  Libraries.Http4s.circe,
+  Libraries.Circe.core,
+  Libraries.Circe.generic,
+  Libraries.Circe.genericExtras,
+  Libraries.Circe.parser,
+  Libraries.Pureconfig.lib,
+  Libraries.Pureconfig.ip4s,
   Libraries.logback,
-  Libraries.scalaTest      % Test,
-  Libraries.scalaCheck     % Test,
-  Libraries.catsScalaCheck % Test
+  Libraries.scalaTest  % Test,
+  Libraries.scalaCheck % Test
 )
