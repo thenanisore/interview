@@ -1,7 +1,13 @@
 import Dependencies.*
 
-name := "forex"
+enablePlugins(JavaAppPackaging, DockerPlugin)
+
+name    := "forex"
 version := "1.0.1"
+
+dockerBaseImage    := "eclipse-temurin:17-jre"
+dockerExposedPorts := Seq(8080)
+Docker / packageName := "forex"
 
 Compile / run / fork := true
 
