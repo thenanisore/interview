@@ -8,6 +8,8 @@ import pureconfig.module.ip4s._
 
 object Config {
 
+  import ConfigReaders._
+
   /**
     * @param path the property path inside the default configuration
     */
