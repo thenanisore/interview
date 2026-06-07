@@ -21,8 +21,8 @@ class Application[F[_]: Async: Network] {
       module <- Module.resource(config)
       _ <- EmberServerBuilder
             .default[F]
-            .withHost(config.http.host)
-            .withPort(config.http.port)
+            .withHost(config.httpServer.host)
+            .withPort(config.httpServer.port)
             .withHttpApp(module.httpApp)
             .build
     } yield ()

@@ -8,14 +8,21 @@ import pureconfig.error.CannotConvert
 import scala.concurrent.duration.FiniteDuration
 
 case class ApplicationConfig(
-    http: HttpConfig,
+    httpServer: HttpServerConfig,
+    httpClient: HttpClientConfig,
     oneFrame: OneFrameConfig
 )
 
-case class HttpConfig(
+case class HttpServerConfig(
     host: Host,
     port: Port,
     timeout: FiniteDuration
+)
+
+case class HttpClientConfig(
+    maxRetries: Int,
+    idleTimeout: FiniteDuration,
+    requestTimeout: FiniteDuration
 )
 
 case class OneFrameConfig(

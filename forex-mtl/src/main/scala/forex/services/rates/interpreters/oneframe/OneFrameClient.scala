@@ -47,8 +47,9 @@ class OneFrameClientLive[F[_]: Async](config: OneFrameConfig, http: Client[F]) e
     val req = Request[F](
       method = Method.GET,
       uri = uri,
-      headers = Headers(Header.Raw(CIString("token"), config.token))
+      headers = Headers(Header.Raw(CIString("token"), config.token)),
     )
+    // TODO: handle 200+error body {"error":"..."}
     http.expect[Response](req).map { rates =>
       rates.map { rate =>
         val pair = Rate.Pair(rate.from, rate.to)

@@ -22,12 +22,15 @@ class Live[F[_]: Async](
       )
     )
 
-  private val updateCache: F[Unit] =
-    client.fetchAll(Live.allCurrencyPairs).flatMap(rates => cache.set(rates.some))
+  private val updateCache: F[Unit] = {
+    client
+      .fetchAll(Live.allCurrencyPairs)
+      .flatMap(rates => cache.set(rates.some))
+  }
 
   private def updateCacheJob: F[Unit] =
-    // TODO: error handling and retries
-    (updateCache *> Async[F].sleep(config.refreshInterval)).foreverM
+    // TODO: log error
+    (updateCache.handleErrorWith(_ => Async[F].unit) *> Async[F].sleep(config.refreshInterval)).foreverM
 }
 
 object Live {
