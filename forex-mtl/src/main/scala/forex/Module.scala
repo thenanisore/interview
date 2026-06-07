@@ -1,7 +1,9 @@
 package forex
 
 import cats.effect.{ Async, Resource }
+import cats.implicits._
 import forex.config.{ ApplicationConfig, HttpClientConfig }
+import forex.http.health.HealthHttpRoutes
 import forex.http.rates.RatesHttpRoutes
 import forex.programs._
 import forex.services._
@@ -17,11 +19,16 @@ import org.typelevel.ci.CIString
 
 import scala.concurrent.duration.DurationInt
 
-class Module[F[_]: Async](config: ApplicationConfig, ratesService: RatesService[F]) {
+class Module[F[_]: Async](
+    config: ApplicationConfig,
+    ratesService: RatesService[F],
+    readinessProbe: F[Boolean]
+) {
 
-  private val ratesProgram: RatesProgram[F] = RatesProgram[F](ratesService)
-
+  private val ratesProgram: RatesProgram[F]  = RatesProgram[F](ratesService)
   private val ratesHttpRoutes: HttpRoutes[F] = new RatesHttpRoutes[F](ratesProgram).routes
+
+  private val healthHttpRoutes: HttpRoutes[F] = new HealthHttpRoutes[F](readinessProbe).routes
 
   type PartialMiddleware = HttpRoutes[F] => HttpRoutes[F]
   type TotalMiddleware   = HttpApp[F] => HttpApp[F]
@@ -36,7 +43,7 @@ class Module[F[_]: Async](config: ApplicationConfig, ratesService: RatesService[
     Timeout(config.httpServer.timeout)(http)
   }
 
-  private val http: HttpRoutes[F] = ratesHttpRoutes
+  private val http: HttpRoutes[F] = ratesHttpRoutes <+> healthHttpRoutes
 
   val httpApp: HttpApp[F] = appMiddleware(routesMiddleware(http).orNotFound)
 }
@@ -72,5 +79,6 @@ object Module {
     for {
       client       <- makeHttpClient(config.httpClient)
       ratesService <- Live.resource(config.oneFrame, client)
-    } yield new Module[F](config, ratesService)
+      readinessProbe = ratesService.isReady
+    } yield new Module[F](config, ratesService, readinessProbe)
 }

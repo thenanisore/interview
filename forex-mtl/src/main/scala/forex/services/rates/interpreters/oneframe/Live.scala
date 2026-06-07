@@ -24,6 +24,8 @@ class Live[F[_]: Async: Logger](
       )
     )
 
+  def isReady: F[Boolean] = cache.get.map(_.isDefined)
+
   private val updateCache: F[Unit] =
     for {
       _     <- Logger[F].info("Updating FX cache")
@@ -44,7 +46,10 @@ object Live {
     all.flatMap(cur => all.map(Rate.Pair(cur, _)).filterNot(p => p.from == p.to))
   }
 
-  def resource[F[_]: Async](config: OneFrameConfig, http: Client[F]): Resource[F, Live[F]] = {
+  def resource[F[_]: Async](
+      config: OneFrameConfig,
+      http: Client[F]
+  ): Resource[F, Live[F]] = {
     implicit val logger: SelfAwareLogger[F] = Slf4jFactory.create[F].getLoggerFromName("OneFrameClientLive")
 
     for {
