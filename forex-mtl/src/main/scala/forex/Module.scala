@@ -70,7 +70,7 @@ object Module {
 
   def resource[F[_]: Async: Network](config: ApplicationConfig): Resource[F, Module[F]] =
     for {
-      client <- makeHttpClient(config.httpClient)
+      client       <- makeHttpClient(config.httpClient)
       ratesService <- Live.resource(config.oneFrame, client)
     } yield new Module[F](config, ratesService)
 }

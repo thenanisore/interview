@@ -66,7 +66,8 @@ libraryDependencies ++= Seq(
   Libraries.Circe.parser,
   Libraries.Pureconfig.lib,
   Libraries.Pureconfig.ip4s,
-  Libraries.logback,
+  Libraries.Logging.log4cats,
+  Libraries.Logging.logback,
   Libraries.MUnit.catsEffect % Test,
   Libraries.MUnit.scalaCheck % Test,
 )

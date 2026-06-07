@@ -26,5 +26,4 @@ class Application[F[_]: Async: Network] {
             .withHttpApp(module.httpApp)
             .build
     } yield ()
-
 }

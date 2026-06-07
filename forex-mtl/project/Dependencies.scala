@@ -12,6 +12,7 @@ object Dependencies {
 
     val kindProjector = "0.13.4"
     val logback       = "1.5.34"
+    val log4cats      = "2.8.0"
 
     val munitCatsEffect = "2.2.0"
     val munitScalaCheck = "1.3.0"
@@ -22,7 +23,10 @@ object Dependencies {
     lazy val kindProjector = "org.typelevel" %% "kind-projector" % Versions.kindProjector cross CrossVersion.full
 
     // Runtime
-    lazy val logback = "ch.qos.logback" % "logback-classic" % Versions.logback
+    object Logging {
+      lazy val logback  = "ch.qos.logback" % "logback-classic" % Versions.logback
+      lazy val log4cats = "org.typelevel"  %% "log4cats-slf4j" % Versions.log4cats
+    }
 
     lazy val fs2 = "co.fs2" %% "fs2-core" % Versions.fs2
 
