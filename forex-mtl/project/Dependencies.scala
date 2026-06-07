@@ -12,18 +12,19 @@ object Dependencies {
 
     val kindProjector = "0.13.4"
     val logback       = "1.5.34"
-    val scalaCheck    = "1.19.0"
-    val scalaTest     = "3.2.20"
+
+    val munitCatsEffect = "2.2.0"
+    val munitScalaCheck = "1.3.0"
   }
 
   object Libraries {
-    lazy val fs2 = "co.fs2" %% "fs2-core" % Versions.fs2
-
     // Compiler plugins
     lazy val kindProjector = "org.typelevel" %% "kind-projector" % Versions.kindProjector cross CrossVersion.full
 
     // Runtime
     lazy val logback = "ch.qos.logback" % "logback-classic" % Versions.logback
+
+    lazy val fs2 = "co.fs2" %% "fs2-core" % Versions.fs2
 
     object Pureconfig {
       lazy val lib  = "com.github.pureconfig" %% "pureconfig"      % Versions.pureConfig
@@ -54,7 +55,9 @@ object Dependencies {
     }
 
     // Test
-    lazy val scalaTest  = "org.scalatest"  %% "scalatest"  % Versions.scalaTest
-    lazy val scalaCheck = "org.scalacheck" %% "scalacheck" % Versions.scalaCheck
+    object MUnit {
+      lazy val catsEffect = "org.typelevel" %% "munit-cats-effect" % Versions.munitCatsEffect
+      lazy val scalaCheck = "org.scalameta" %% "munit-scalacheck"  % Versions.munitScalaCheck
+    }
   }
 }
