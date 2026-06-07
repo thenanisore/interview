@@ -6,6 +6,9 @@ import pureconfig.ConfigSource
 import pureconfig.generic.auto._
 import pureconfig.module.ip4s._
 
+import scala.annotation.nowarn
+
+@nowarn("msg=unused import")
 object Config {
 
   import ConfigReaders._
